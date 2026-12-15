@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>HULLABALOO — invariant tests</title>
+<style>
+  body { background: #22102c; color: #fff2dc; font: 15px/1.5 ui-monospace, Menlo, monospace; margin: 0; padding: 28px; }
+  h1 { font-size: 20px; letter-spacing: 2px; color: #ffc94a; }
+  .row { display: flex; gap: 12px; padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .ok { color: #2ec4b6; }
+  .bad { color: #ff6b57; }
+  .name { flex: 0 0 340px; }
+  .detail { color: rgba(255,242,220,0.6); }
+  .sum { margin-top: 18px; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>HULLABALOO / INVARIANTS</h1>
+<p>These are the same checks the Node suite runs. They play whole bot matches, so this page thinks for a second.</p>
+<div id="out">running…</div>
+<script type="module">
+import { runInvariants } from './src/invariants.js';
+
+const out = document.getElementById('out');
+out.textContent = '';
+
+// Let the page paint before the matches start.
+setTimeout(() => {
+  const t0 = performance.now();
+  const results = runInvariants();
+  const pass = results.filter((r) => r.ok).length;
+  for (const r of results) {
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = `<span class="${r.ok ? 'ok' : 'bad'}">${r.ok ? 'PASS' : 'FAIL'}</span>` +
+      `<span class="name">${r.name}</span><span class="detail">${r.detail}</span>`;
+    out.appendChild(row);
+  }
+  const sum = document.createElement('div');
+  sum.className = 'sum ' + (pass === results.length ? 'ok' : 'bad');
+  sum.textContent = `${pass} / ${results.length} passed in ${((performance.now() - t0) / 1000).toFixed(1)}s`;
+  out.appendChild(sum);
+}, 60);
+</script>
+</body>
+</html>

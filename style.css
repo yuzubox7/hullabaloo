@@ -1,0 +1,26 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #2a1030;
+  color: #fff2dc;
+  font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif;
+}
+
+#stage {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+noscript p {
+  position: absolute;
+  inset: 40% 0 auto 0;
+  text-align: center;
+}

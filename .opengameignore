@@ -1,0 +1,10 @@
+tools/
+tests/
+node_modules/
+package.json
+package-lock.json
+README.md
+DEPLOY.md
+LICENSE
+.gitignore
+.opengameignore

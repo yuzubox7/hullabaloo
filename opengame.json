@@ -1,0 +1,9 @@
+{
+  "title": "HULLABALOO",
+  "tagline": "Four louts, one shrinking floor, one secret pick.",
+  "description": "Four louts share one shrinking fairground disc. Every round you pick a charm in secret — a feather, an anvil, a hornet, a cork — and then everybody flips at the same moment. Then it is a shove match: ram your rivals over the edge, or watch the floor eat the ground under your feet. Fall, and you get one tomato to hurl at whoever is still standing. Two to four players on one keyboard, or one player against three bots that pick charms, hold grudges and fight dirty.",
+  "genre": "party-social-sandbox",
+  "kind": "game",
+  "controls": ["keyboard", "mouse"],
+  "players": "single"
+}
